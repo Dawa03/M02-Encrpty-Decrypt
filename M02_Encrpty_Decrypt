@@ -1,0 +1,78 @@
+#SYMMETRIC ENCRYPTION (Caesar Cipher)
+
+print("SYMMETRIC ENCRYPTION")
+
+#key for symmetric encryption
+shift_key = 3
+
+#ask user for message
+plaintext = input("Enter a message to encrypt in lowercase: ")
+
+#encrypt the message
+ciphertext = ""
+for ch in plaintext:
+    if 'a' <= ch <= 'z':
+        ciphertext += chr((ord(ch) - ord('a') + shift_key) % 26 + ord('a'))
+    else:
+        ciphertext += ch
+
+#decrypt the message
+decrypted = ""
+for ch in ciphertext:
+    if 'a' <= ch <= 'z':
+        decrypted += chr((ord(ch) - ord('a') - shift_key) % 26 + ord('a'))
+    else:
+        decrypted += ch
+
+#results
+print("Key used:", shift_key)
+print("Input plaintext:", plaintext)
+print("Encrypted text:", ciphertext)
+print("Decrypted text:", decrypted)
+
+
+#ASYMMETRIC ENCRYPTION
+
+print("\nASYMMETRIC ENCRYPTION")
+
+import math
+
+#choose two prime numbers
+p = 3
+q = 5
+
+#ask user for number message
+msg = int(input("Enter a number to encrypt from 0-20: "))
+
+#calculate n and totient
+n = p * q
+totient = (p - 1) * (q - 1)
+
+#find public exponent e
+for i in range(2, totient):
+    if math.gcd(i, totient) == 1:
+        e = i
+        break
+
+#encrypt the message (cipher = msg^e mod n)
+cipher = msg ** e % n
+
+#display public key and ciphertext
+print("Public key (e, n):", (e, n))
+print("Input message:", msg)
+print("Encrypted (ciphertext):", cipher)
+
+#find private key d
+for j in range(1, 100):
+    if (j * e) % totient == 1:
+        d = j
+        break
+
+#display private key
+print("Private key (d):", d)
+
+#decrypt the message (plaintext = cipher^d mod n)
+decrypted_message = cipher ** d % n
+
+#output
+print("Decrypted message:", decrypted_message)
